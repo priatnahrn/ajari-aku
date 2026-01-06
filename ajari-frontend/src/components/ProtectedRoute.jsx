@@ -1,0 +1,14 @@
+import React from "react";
+import { Navigate } from "react-router-dom";
+
+export default function ProtectedRoute({ children }) {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if (!user) {
+    // Kalau belum login, arahkan ke halaman login
+    return <Navigate to="/login" replace />;
+  }
+
+  // Kalau sudah login, tampilkan konten
+  return children;
+}

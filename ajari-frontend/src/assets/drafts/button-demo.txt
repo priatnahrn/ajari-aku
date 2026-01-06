@@ -1,0 +1,19 @@
+{/* 
+            <button className="group border-2 border-slate-300 hover:border-[#67C090] text-slate-700 hover:text-[#67C090] px-10 py-5 rounded-2xl text-lg font-semibold transition-all duration-300 hover:bg-[#67C090]/5">
+              <span className="flex items-center">
+                <svg
+                  className="w-5 h-5 mr-2 group-hover:animate-pulse"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M12 5v.01M3 12a9 9 0 1018 0 9 9 0 00-18 0z"
+                  />
+                </svg>
+                Lihat Demo
+              </span>
+            </button> */}

@@ -1,0 +1,34 @@
+  {/* <div className="flex flex-col md:flex-row items-center justify-center gap-12 mb-20">
+            {/* User Avatars */}
+            <div className="flex items-center">
+              <div className="flex -space-x-4">
+                <div className="w-14 h-14 bg-gradient-to-br from-orange-400 to-red-500 rounded-full border-4 border-white flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                  A
+                </div>
+                <div className="w-14 h-14 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full border-4 border-white flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                  B
+                </div>
+                <div className="w-14 h-14 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full border-4 border-white flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                  C
+                </div>
+                <div className="w-14 h-14 bg-gradient-to-br from-purple-400 to-violet-500 rounded-full border-4 border-white flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                  D
+                </div>
+              </div>
+              <div className="ml-4">
+                <div className="text-sm text-slate-600 font-medium">
+                  50,000+
+                </div>
+                <div className="text-xs text-slate-500">Active Users</div>
+              </div>
+            </div>
+
+            {/* Rating */}
+            <div className="flex items-center bg-white/80 backdrop-blur-sm px-6 py-3 rounded-2xl shadow-sm border border-slate-200/50">
+              <div className="flex text-yellow-400 text-xl mr-3">★★★★★</div>
+              <div>
+                <div className="text-slate-900 font-bold text-lg">4.9/5</div>
+                <div className="text-slate-600 text-sm">dari 5000+ Peserta</div>
+              </div>
+            </div>
+          </div> */}

@@ -1,0 +1,142 @@
+{/* Logo Section */}
+      <section className="w-full bg-gradient-to-br from-slate-50 to-blue-50/30 py-16 px-4">
+        <div className="max-w-7xl mx-auto text-center">
+          <div className="mb-12">
+            <span className="inline-block bg-white/80 backdrop-blur-sm text-slate-700 px-6 py-3 rounded-full text-sm font-semibold mb-4 shadow-sm border border-slate-200/50">
+              🏛️ Trusted Partners
+            </span>
+            <p className="text-lg text-slate-600 font-medium">
+              Dipercaya oleh alumni dari berbagai instansi pemerintah terkemuka
+            </p>
+          </div>
+
+          <div className="grid grid-cols-3 md:grid-cols-6 gap-8 items-center">
+            {[
+              { name: "KEMENKEU", color: "blue" },
+              { name: "BPS", color: "green" },
+              { name: "KEMENDIKBUD", color: "red" },
+              { name: "KEMENAG", color: "purple" },
+              { name: "BPN", color: "orange" },
+              { name: "KEMKES", color: "teal" },
+            ].map((partner, index) => (
+              <div
+                key={index}
+                className="group flex flex-col items-center space-y-3 hover:scale-105 transition-transform duration-300"
+              >
+                <div
+                  className={`w-20 h-20 bg-${partner.color}-100 rounded-3xl flex items-center justify-center group-hover:bg-${partner.color}-200 transition-colors duration-300 shadow-sm`}
+                >
+                  <span
+                    className={`text-xs font-black text-${partner.color}-600 text-center leading-tight`}
+                  >
+                    {partner.name}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="w-full bg-white py-24 px-4 relative overflow-hidden">
+        {/* Background decorations */}
+        <div className="absolute top-20 left-10 w-72 h-72 bg-[#67C090]/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
+
+        <div className="relative max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <span className="inline-block bg-[#67C090]/10 text-[#67C090] px-4 py-2 rounded-full text-sm font-semibold mb-6">
+              💬 Testimonials
+            </span>
+            <h2 className="text-4xl md:text-6xl font-bold text-slate-900 mb-8 leading-tight">
+              Cerita Sukses{" "}
+              <span className="bg-gradient-to-r from-[#67C090] to-emerald-600 bg-clip-text text-transparent">
+                Alumni Kami
+              </span>
+            </h2>
+            <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+              Ribuan peserta telah merasakan manfaatnya dan berhasil lolos
+              seleksi CPNS. Berikut testimoni mereka yang menginspirasi
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-10 mb-20">
+            {/* Testimonials */}
+            {[
+              {
+                name: "Sarah Putri",
+                position: "CPNS Kemenkeu 2024",
+                avatar: "S",
+                gradient: "from-blue-500 to-purple-600",
+                testimonial:
+                  "Platform LolosCPNS benar-benar membantu saya mempersiapkan ujian dengan maksimal. Bank soal lengkap dan simulasi CAT yang mirip dengan ujian asli membuat saya lebih percaya diri. Alhamdulillah lulus dengan ranking 5 besar!",
+              },
+              {
+                name: "Ahmad Rizki",
+                position: "CPNS BPS 2024",
+                avatar: "A",
+                gradient: "from-green-500 to-teal-600",
+                testimonial:
+                  "Fitur analisis hasil sangat membantu saya memahami kelemahan dan kelebihan. Materinya juga selalu update sesuai kisi-kisi terbaru. Rekomendasi banget untuk yang serius ingin lolos CPNS!",
+              },
+              {
+                name: "Maya Sari",
+                position: "CPNS Kemendikbud 2024",
+                avatar: "M",
+                gradient: "from-purple-500 to-pink-600",
+                testimonial:
+                  "Sebagai ibu bekerja, fleksibilitas belajar 24/7 sangat membantu. Bisa belajar sambil menunggu anak tidur atau di waktu senggang. Interface-nya user friendly dan mudah dipahami.",
+              },
+            ].map((testimonial, index) => (
+              <div
+                key={index}
+                className="group bg-gradient-to-br from-slate-50 to-white rounded-3xl p-10 border border-slate-200/50 hover:shadow-2xl hover:border-[#67C090]/20 transition-all duration-500 transform hover:-translate-y-2"
+              >
+                <div className="flex items-center space-x-6 mb-8">
+                  <div
+                    className={`w-20 h-20 bg-gradient-to-br ${testimonial.gradient} rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg group-hover:scale-110 transition-transform duration-300`}
+                  >
+                    {testimonial.avatar}
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-slate-900 text-xl mb-1">
+                      {testimonial.name}
+                    </h4>
+                    <p className="text-sm text-slate-600 mb-2">
+                      {testimonial.position}
+                    </p>
+                    <div className="flex text-yellow-400 text-lg">★★★★★</div>
+                  </div>
+                </div>
+                <p className="text-slate-700 leading-relaxed text-lg italic">
+                  "{testimonial.testimonial}"
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            {[
+              { number: "95%", label: "Tingkat Kelulusan", icon: "📈" },
+              { number: "50K+", label: "Alumni Sukses", icon: "🎓" },
+              { number: "2K+", label: "Bank Soal", icon: "📚" },
+              { number: "4.9/5", label: "Rating Pengguna", icon: "⭐" },
+            ].map((stat, index) => (
+              <div
+                key={index}
+                className="group p-8 bg-gradient-to-br from-white to-slate-50 rounded-2xl border border-slate-200/50 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+              >
+                <div className="text-4xl mb-3 group-hover:scale-110 transition-transform duration-300">
+                  {stat.icon}
+                </div>
+                <div className="text-5xl font-bold text-[#67C090] mb-3 group-hover:scale-110 transition-transform duration-300">
+                  {stat.number}
+                </div>
+                <div className="text-slate-600 font-medium">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>

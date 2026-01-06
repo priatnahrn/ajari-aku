@@ -1,0 +1,292 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "windows"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// =====================
+// 📦 ENUMS
+// =====================
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum UserRole {
+  USER
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum MaterialType {
+  TEXT
+  VIDEO
+  IMAGE
+  PDF
+  QUIZ
+}
+
+enum QuestionType {
+  MULTIPLE_CHOICE
+  TRUE_FALSE
+  ESSAY
+}
+
+enum AccessType {
+  FREE
+  PREMIUM
+}
+
+// =====================
+// 👤 USER MODELS
+// =====================
+model User {
+  id        String    @id @default(uuid())
+  fullName  String
+  email     String    @unique
+  password  String
+  role      UserRole  @default(USER) // 👈 Tambahan untuk admin
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  
+  profile   Profile?
+  progress  UserProgress[]
+  quizAttempts QuizAttempt[]
+  badges    UserBadge[]
+}
+
+model Profile {
+  id           String    @id @default(uuid())
+  userId       String    @unique
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  username     String?   @unique
+  photoUrl     String?
+  address      String?
+  bio          String?
+  education    String?
+  examTarget   String?
+  averageScore Float?    @default(0)
+  rank         String?   @default("Pemula")
+  gender       Gender?
+
+  // Dashboard stats
+  points       Int       @default(0)
+  totalXP      Int       @default(0) // 👈 Total XP earned
+  streak       Int       @default(0)
+  progress     Int       @default(0)
+  lastActiveAt DateTime?
+  
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+// =====================
+// 📚 CONTENT MODELS
+// =====================
+model Materi {
+  id          String      @id @default(uuid())
+  title       String
+  slug        String      @unique // 👈 untuk URL friendly
+  description String
+  icon        String?     // 👈 nama icon atau URL
+  color       String?     // 👈 hex color untuk tema
+  accessType  AccessType  @default(FREE) // 👈 Ganti dari type
+  totalXP     Int         @default(0) // 👈 Total XP dari semua chapter
+  order       Int         @default(0) // 👈 Urutan tampil
+  isActive    Boolean     @default(true)
+  
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  
+  chapters    Chapter[]
+  userProgress UserProgress[]
+}
+
+model Chapter {
+  id          String   @id @default(uuid())
+  materiId    String
+  title       String
+  slug        String   // 👈 untuk URL friendly
+  description String?  // 👈 deskripsi singkat chapter
+  icon        String?
+  color       String?
+  order       Int
+  isActive    Boolean  @default(true)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  materi      Materi      @relation(fields: [materiId], references: [id], onDelete: Cascade)
+  materials   Material[]  // 👈 konten detail dalam chapter
+  quizzes     Quiz[]
+  userProgress UserProgress[]
+  
+  @@unique([materiId, slug]) // 👈 slug unique per materi
+}
+
+// 👇 NEW: Detail konten dalam setiap chapter
+model Material {
+  id          String       @id @default(uuid())
+  chapterId   String
+  title       String
+  content     String       @db.Text // 👈 konten bisa panjang (HTML/Markdown)
+  type        MaterialType @default(TEXT)
+  videoUrl    String?      // 👈 jika type VIDEO
+  imageUrl    String?      // 👈 jika type IMAGE
+  pdfUrl      String?      // 👈 jika type PDF
+  
+  order       Int
+  duration    Int?         @default(0) // 👈 estimasi menit
+  xpReward    Int          @default(10) // 👈 XP yang didapat
+  isActive    Boolean      @default(true)
+  
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  
+  chapter     Chapter      @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  userProgress UserProgress[]
+}
+
+// =====================
+// 🎯 QUIZ MODELS
+// =====================
+model Quiz {
+  id              String   @id @default(uuid())
+  chapterId       String
+  title           String
+  description     String?
+  passingScore    Int      @default(70) // 👈 nilai minimal lulus (%)
+  timeLimitMinutes Int?    // 👈 batas waktu (optional)
+  xpReward        Int      @default(50) // 👈 XP reward jika lulus
+  isActive        Boolean  @default(true)
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  chapter         Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  questions       Question[]
+  attempts        QuizAttempt[]
+}
+
+model Question {
+  id              String       @id @default(uuid())
+  quizId          String
+  questionText    String       @db.Text
+  questionType    QuestionType @default(MULTIPLE_CHOICE)
+  
+  // JSON format: [{"value": "A", "text": "..."}, {"value": "B", "text": "..."}]
+  options         Json?        // 👈 untuk multiple choice
+  correctAnswer   String       // 👈 jawaban benar (A/B/C/D atau true/false)
+  explanation     String?      @db.Text // 👈 penjelasan jawaban
+  
+  points          Int          @default(1)
+  order           Int
+  
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  
+  quiz            Quiz         @relation(fields: [quizId], references: [id], onDelete: Cascade)
+}
+
+// =====================
+// 📊 PROGRESS TRACKING
+// =====================
+model UserProgress {
+  id              String    @id @default(uuid())
+  userId          String
+  materiId        String
+  chapterId       String?   // 👈 nullable jika track per materi
+  materialId      String?   // 👈 nullable jika track per chapter
+  
+  isCompleted     Boolean   @default(false)
+  completionDate  DateTime?
+  timeSpentMinutes Int      @default(0)
+  xpEarned        Int       @default(0)
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  materi          Materi    @relation(fields: [materiId], references: [id], onDelete: Cascade)
+  chapter         Chapter?  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  material        Material? @relation(fields: [materialId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, materiId, chapterId, materialId]) // 👈 prevent duplicate
+}
+
+model QuizAttempt {
+  id              String    @id @default(uuid())
+  userId          String
+  quizId          String
+  
+  score           Int       // 👈 score yang didapat
+  totalQuestions  Int
+  correctAnswers  Int
+  timeSpentMinutes Int?
+  
+  // JSON format: [{"questionId": "...", "answer": "A", "isCorrect": true}, ...]
+  answers         Json      // 👈 menyimpan jawaban user
+  
+  isPassed        Boolean   @default(false)
+  xpEarned        Int       @default(0)
+  
+  completedAt     DateTime  @default(now())
+  createdAt       DateTime  @default(now())
+  
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quiz            Quiz      @relation(fields: [quizId], references: [id], onDelete: Cascade)
+}
+
+// =====================
+// 🏆 GAMIFICATION
+// =====================
+model Badge {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String
+  icon        String   // 👈 URL atau nama icon
+  color       String   // 👈 hex color
+  requirement Int      // 👈 syarat (misal: 100 XP, 10 quiz completed)
+  type        String   // 👈 "xp", "quiz", "streak", "material"
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  userBadges  UserBadge[]
+}
+
+model UserBadge {
+  id        String   @id @default(uuid())
+  userId    String
+  badgeId   String
+  earnedAt  DateTime @default(now())
+  
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge     Badge    @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, badgeId]) // 👈 user hanya bisa dapat badge sekali
+}
+
+// =====================
+// 📝 AUDIT LOG (Optional)
+// =====================
+model AdminLog {
+  id          String   @id @default(uuid())
+  adminId     String   // 👈 user ID yang melakukan action
+  action      String   // 👈 "create", "update", "delete"
+  targetType  String   // 👈 "Materi", "Chapter", "Quiz", dll
+  targetId    String   // 👈 ID dari target yang diubah
+  changes     Json?    // 👈 detail perubahan
+  
+  createdAt   DateTime @default(now())
+}
