@@ -1,13 +1,32 @@
 import React, { useState, useEffect } from "react";
 import { Menu, X, LogOut } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import toast from "react-hot-toast";
 import Logo from "../assets/brands/logo-ajari-3.png";
 
-const Navbar = ({ user, handleLogout }) => {
+const Navbar = ({ user: userProp, handleLogout: handleLogoutProp }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+  const [currentUser, setCurrentUser] = useState(userProp || null);
+
+  useEffect(() => {
+    // Cek user dari props atau localStorage
+    if (userProp) {
+      setCurrentUser(userProp);
+    } else {
+      const storedUser = localStorage.getItem("user");
+      if (storedUser) {
+        try {
+          setCurrentUser(JSON.parse(storedUser));
+        } catch (error) {
+          console.error("Error parsing user data:", error);
+        }
+      }
+    }
+  }, [userProp]);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 10);
@@ -15,12 +34,25 @@ const Navbar = ({ user, handleLogout }) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const onLogout = () => {
+    if (handleLogoutProp) {
+      handleLogoutProp();
+    } else {
+      localStorage.removeItem("user");
+      setCurrentUser(null);
+      toast.success("Berhasil keluar");
+      navigate("/login");
+    }
+    setIsProfileMenuOpen(false);
+    setIsMenuOpen(false);
+  };
+
   const navItems = [
     { name: "Beranda", to: "/" },
     { name: "Langganan", to: "/langganan" },
     { name: "Blog", to: "/blog" },
     { name: "Try Out", to: "/try-out" },
-    { name: "Tentang", to: "/tentang" },
+    // { name: "Tentang", to: "/tentang" },
   ];
 
   // Fungsi untuk ambil inisial nama
@@ -34,9 +66,8 @@ const Navbar = ({ user, handleLogout }) => {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-slate-200 transition-all duration-300 ${
-          isScrolled ? "bg-white shadow-sm" : "bg-white/90 backdrop-blur-md"
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-slate-200 transition-all duration-300 ${isScrolled ? "bg-white shadow-sm" : "bg-white/90 backdrop-blur-md"
+          }`}
         style={{ fontFamily: "var(--font-inter)" }}
       >
         <div className="flex justify-center items-center py-3 md:py-4">
@@ -56,11 +87,10 @@ const Navbar = ({ user, handleLogout }) => {
                 <Link
                   key={index}
                   to={item.to}
-                  className={`text-sm transition-colors duration-200 ${
-                    location.pathname === item.to
-                      ? "text-[#279DDC] font-semibold"
-                      : "text-slate-600 hover:text-[#279DDC]"
-                  }`}
+                  className={`text-sm transition-colors duration-200 ${location.pathname === item.to
+                    ? "text-[#279DDC] font-semibold"
+                    : "text-slate-600 hover:text-[#279DDC]"
+                    }`}
                 >
                   {item.name}
                 </Link>
@@ -69,26 +99,26 @@ const Navbar = ({ user, handleLogout }) => {
 
             {/* Desktop Actions */}
             <div className="hidden lg:flex items-center space-x-4 relative">
-              {user ? (
+              {currentUser ? (
                 <>
                   {/* Profil saat login */}
                   <div
                     className="flex items-center space-x-2 cursor-pointer"
                     onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
                   >
-                    {user?.photo ? (
+                    {currentUser?.photo ? (
                       <img
-                        src={user.photo}
+                        src={currentUser.photo}
                         alt="Profile"
                         className="w-9 h-9 rounded-full object-cover border border-slate-200"
                       />
                     ) : (
                       <div className="w-9 h-9 rounded-full bg-[#279DDC] flex items-center justify-center text-white font-semibold border border-slate-200">
-                        {getInitials(user?.name)}
+                        {getInitials(currentUser?.fullName || currentUser?.name)}
                       </div>
                     )}
                     <span className="text-sm font-medium text-slate-700">
-                      {user?.name || "Pengguna"}
+                      {currentUser?.fullName || currentUser?.name || "Pengguna"}
                     </span>
                   </div>
 
@@ -108,7 +138,7 @@ const Navbar = ({ user, handleLogout }) => {
                         Profil Saya
                       </button>
                       <button
-                        onClick={handleLogout}
+                        onClick={onLogout}
                         className="w-full text-left px-4 py-2 text-sm flex items-center gap-2 hover:bg-slate-50 text-red-500"
                       >
                         <LogOut size={15} />
@@ -159,21 +189,20 @@ const Navbar = ({ user, handleLogout }) => {
                   key={index}
                   to={item.to}
                   onClick={() => setIsMenuOpen(false)}
-                  className={`text-[15px] w-full py-2 ${
-                    location.pathname === item.to
-                      ? "text-[#279DDC] font-semibold"
-                      : "text-slate-700 hover:text-[#279DDC]"
-                  }`}
+                  className={`text-[15px] w-full py-2 ${location.pathname === item.to
+                    ? "text-[#279DDC] font-semibold"
+                    : "text-slate-700 hover:text-[#279DDC]"
+                    }`}
                 >
                   {item.name}
                 </Link>
               ))}
 
-              {user ? (
+              {currentUser ? (
                 <>
                   <div className="pt-4 border-t w-full">
                     <button
-                      onClick={handleLogout}
+                      onClick={onLogout}
                       className="w-full py-2 text-left text-red-500 font-medium flex items-center gap-2"
                     >
                       <LogOut size={16} />

@@ -88,7 +88,7 @@ function Dashboard() {
       <div className="absolute bottom-[-120px] right-[-100px] w-96 h-96 bg-[#67C090]/10 blur-3xl rounded-full"></div>
 
       {/* Header Navbar */}
-      <Header handleLogout={handleLogout} />
+      <Header user={user} handleLogout={handleLogout} />
 
       {/* Main Dashboard */}
       <main className="flex-1 relative z-10 mx-auto w-full">
@@ -363,11 +363,10 @@ function Dashboard() {
                 {badges.progress.slice(0, 8).map((badge) => (
                   <div
                     key={badge.id}
-                    className={`border rounded-xl p-4 text-center transition-all ${
-                      badge.isEarned
+                    className={`border rounded-xl p-4 text-center transition-all ${badge.isEarned
                         ? "border-yellow-300 bg-yellow-50"
                         : "border-slate-200 bg-slate-50 opacity-60"
-                    }`}
+                      }`}
                   >
                     <div className="text-3xl mb-2">{badge.icon}</div>
                     <p className="font-semibold text-xs text-slate-900 mb-1">
