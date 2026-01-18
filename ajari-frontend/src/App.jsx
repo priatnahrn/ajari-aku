@@ -6,7 +6,7 @@ import {
 } from "react-router-dom";
 import { Toaster } from "react-hot-toast"; // ✅ import Toaster di sini
 
-import Home from "./pages/home";
+import Home from "./pages/Home";
 import Register from "./features/auth/Register";
 import Login from "./features/auth/Login";
 import ForgotPassword from "./features/auth/ForgotPassword";
