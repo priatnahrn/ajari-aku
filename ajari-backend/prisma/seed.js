@@ -419,25 +419,53 @@ async function main() {
   });
   console.log("✅ Badges created");
 
+  // ==========================================
+  // 8️⃣ CREATE EXERCISE PACKAGES (Latihan Soal)
+  // ==========================================
+  const twkCategory = "TWK"; // ExerciseCategory enum
+
+  const twkPackage1 = await prisma.exercisePackage.create({
+    data: {
+      title: "Paket Latihan TWK 1",
+      description: "Latihan intensif TWK untuk persiapan SKD CPNS. Fokus pada Pilar Negara dan Bahasa Indonesia.",
+      category: "TWK", // Enum value based on schema, assuming mapped to string or enum
+      accessType: "FREE",
+      duration: 30,
+      totalQuestions: 30,
+      passingGrade: 65,
+      isActive: true,
+    }
+  });
+  console.log("✅ Paket Latihan TWK 1 created");
+
+  const exerciseQuestions = [];
+  for (let i = 1; i <= 30; i++) {
+    exerciseQuestions.push({
+      exercisePackageId: twkPackage1.id,
+      questionText: `Contoh Soal TWK Nomor ${i}. Sidang pertama BPUPKI membahas tentang apa? (Soal Dummy)`,
+      questionType: "MULTIPLE_CHOICE",
+      options: [
+        { value: "A", text: "Dasar Negara" },
+        { value: "B", text: "Konstitusi" },
+        { value: "C", text: "Proklamasi" },
+        { value: "D", text: "Kabinet" },
+        { value: "E", text: "Militer" }
+      ],
+      correctAnswer: "A",
+      explanation: "Pembahasan untuk soal ini adalah mengenai Dasar Negara yang dibahas pada sidang pertama BPUPKI.",
+      points: 5,
+      order: i,
+    });
+  }
+
+  await prisma.question.createMany({
+    data: exerciseQuestions
+  });
+  console.log("✅ 30 Questions for Paket TWK 1 created");
+
   console.log("");
   console.log("🎉 ========================================");
   console.log("✅ SEED COMPLETED SUCCESSFULLY!");
-  console.log("========================================");
-  console.log("");
-  console.log("📋 Login Credentials:");
-  console.log("");
-  console.log("👑 Super Admin:");
-  console.log("   Email: admin@ajariaku.com");
-  console.log("   Pass:  admin123");
-  console.log("");
-  console.log("👨‍💼 Content Manager:");
-  console.log("   Email: content@ajariaku.com");
-  console.log("   Pass:  admin123");
-  console.log("");
-  console.log("👤 Test User:");
-  console.log("   Email: user@ajariaku.com");
-  console.log("   Pass:  user123");
-  console.log("");
   console.log("========================================");
 }
 

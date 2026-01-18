@@ -49,9 +49,10 @@ const Header = ({ user: userProp, handleLogout: handleLogoutProp }) => {
 
   const navItems = [
     { name: "Beranda", to: "/dashboard" },
-    { name: "Try Out", to: "/try-out" },
-    { name: "Latihan Soal", to: "/latihan" },
-    { name: "Blog", to: "/blog" },
+    { name: "Materi Saya", to: "/materi" },
+    { name: "Try Out Saya", to: "/riwayat-tryout" },
+    { name: "Latihan Saya", to: "/riwayat-latihan" },
+    // { name: "Blog", to: "/blog" },
     // { name: "Tentang", to: "/tentang" },
   ];
 
@@ -79,7 +80,7 @@ const Header = ({ user: userProp, handleLogout: handleLogoutProp }) => {
             <img
               src={Logo}
               alt="AJARI Logo"
-              className="h-5 md:h-8 object-contain"
+              className="h-8 md:h-10 object-contain"
             />
           </div>
 
@@ -158,7 +159,7 @@ const Header = ({ user: userProp, handleLogout: handleLogoutProp }) => {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="lg:hidden border-t border-slate-200 bg-white">
+        <div className="lg:hidden bg-white">
           <div className="flex flex-col items-start px-5 py-4 space-y-3">
             {navItems.map((item, index) => (
               <Link
@@ -173,7 +174,7 @@ const Header = ({ user: userProp, handleLogout: handleLogoutProp }) => {
                 {item.name}
               </Link>
             ))}
-            <div className="pt-4 border-t w-full">
+            <div className="pt-4 w-full">
               <button
                 onClick={onLogout}
                 className="w-full py-2 text-left text-red-500 font-medium flex items-center gap-2"

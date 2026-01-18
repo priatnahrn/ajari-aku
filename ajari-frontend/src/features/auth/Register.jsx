@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { FaArrowLeft, FaEye, FaEyeSlash } from "react-icons/fa";
+import { useAuth } from "../../context/AuthContext";
 
 // 🖼️ Import gambar ilustrasi onboarding
 import Slide1 from "../../assets/brands/latihan-soal.png";
@@ -11,6 +12,7 @@ import Slide3 from "../../assets/brands/progress-latihan.png";
 
 function Register() {
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -106,7 +108,7 @@ function Register() {
 
       if (data.status === "success") {
         toast.success(data.message || "Registrasi berhasil");
-        localStorage.setItem("user", JSON.stringify(data.data));
+        login(data.data);
         navigate("/lengkapi-profil");
       } else {
         toast.error(data.message || "Registrasi gagal");
@@ -192,8 +194,8 @@ function Register() {
                 onChange={handleChange}
                 placeholder="Masukkan nama lengkap Anda"
                 className={`w-full px-4 py-3 rounded-xl border transition-all duration-300 focus:outline-none focus:ring-0 ${errors.fullName
-                    ? "border-red-300 focus:border-red-500"
-                    : "border-slate-300 focus:border-[#279DDC]"
+                  ? "border-red-300 focus:border-red-500"
+                  : "border-slate-300 focus:border-[#279DDC]"
                   }`}
               />
               {errors.fullName && (
@@ -213,8 +215,8 @@ function Register() {
                 onChange={handleChange}
                 placeholder="nama@email.com"
                 className={`w-full px-4 py-3 rounded-xl border transition-all duration-300 focus:outline-none focus:ring-0 ${errors.email
-                    ? "border-red-300 focus:border-red-500"
-                    : "border-slate-300 focus:border-[#279DDC]"
+                  ? "border-red-300 focus:border-red-500"
+                  : "border-slate-300 focus:border-[#279DDC]"
                   }`}
               />
               {errors.email && (
@@ -235,8 +237,8 @@ function Register() {
                   onChange={handleChange}
                   placeholder="Minimal 8 karakter"
                   className={`w-full px-4 py-3 rounded-xl border transition-all duration-300 focus:outline-none focus:ring-0 ${errors.password
-                      ? "border-red-300 focus:border-red-500"
-                      : "border-slate-300 focus:border-[#279DDC]"
+                    ? "border-red-300 focus:border-red-500"
+                    : "border-slate-300 focus:border-[#279DDC]"
                     }`}
                 />
                 <button
@@ -253,10 +255,10 @@ function Register() {
                   Kekuatan Password:{" "}
                   <span
                     className={`${passwordStrength === "Lemah"
-                        ? "text-red-500"
-                        : passwordStrength === "Sedang"
-                          ? "text-yellow-500"
-                          : "text-green-500"
+                      ? "text-red-500"
+                      : passwordStrength === "Sedang"
+                        ? "text-yellow-500"
+                        : "text-green-500"
                       }`}
                   >
                     {passwordStrength}
@@ -273,8 +275,8 @@ function Register() {
               type="submit"
               disabled={loading}
               className={`w-full py-3 rounded-xl font-semibold transition-all duration-300 ${loading
-                  ? "bg-gray-400 cursor-not-allowed text-white"
-                  : "bg-[#279DDC] hover:bg-[#1b8ac1] text-white"
+                ? "bg-gray-400 cursor-not-allowed text-white"
+                : "bg-[#279DDC] hover:bg-[#1b8ac1] text-white"
                 }`}
             >
               {loading ? "Memproses..." : "Daftar Sekarang"}

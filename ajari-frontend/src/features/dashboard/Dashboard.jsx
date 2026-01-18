@@ -199,7 +199,7 @@ function Dashboard() {
           </div>
 
           {/* Search Bar */}
-          <div className="absolute bottom-[-45px] left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center bg-white w-full max-w-[450px] sm:max-w-lg md:max-w-3xl lg:max-w-5xl xl:max-w-6xl border border-slate-200 rounded-full px-5 py-2 transition-all duration-300 focus-within:shadow-lg">
+          <div className="absolute bottom-[-45px] left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center bg-white w-[92%] md:w-[95%] xl:w-full max-w-6xl border border-slate-200 rounded-full px-5 py-2 transition-all duration-300 focus-within:shadow-lg">
             <Search className="text-slate-400 w-5 h-5 mr-3" />
             <input
               type="text"
@@ -213,73 +213,11 @@ function Dashboard() {
         </section>
 
         {/* Stats Overview Section */}
-        <section className="mt-14 max-w-[450px] sm:max-w-lg md:max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {/* Materi Selesai */}
-            <div className="bg-white rounded-xl border border-slate-200 p-4 hover:shadow-md transition-all">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-xl">
-                  📚
-                </div>
-                <div>
-                  <p className="text-2xl font-bold text-slate-900">
-                    {stats?.completedMaterials || 0}
-                  </p>
-                  <p className="text-xs text-slate-600">Materi Selesai</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Quiz Dikerjakan */}
-            <div className="bg-white rounded-xl border border-slate-200 p-4 hover:shadow-md transition-all">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center text-xl">
-                  ✅
-                </div>
-                <div>
-                  <p className="text-2xl font-bold text-slate-900">
-                    {stats?.totalQuizzes || 0}
-                  </p>
-                  <p className="text-xs text-slate-600">Quiz Lulus</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Profile Completeness */}
-            <div className="bg-white rounded-xl border border-slate-200 p-4 hover:shadow-md transition-all">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center text-xl">
-                  👤
-                </div>
-                <div>
-                  <p className="text-2xl font-bold text-slate-900">
-                    {stats?.profileCompleteness || 0}%
-                  </p>
-                  <p className="text-xs text-slate-600">Profil Lengkap</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Quiz Performance */}
-            <div className="bg-white rounded-xl border border-slate-200 p-4 hover:shadow-md transition-all">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center text-xl">
-                  📊
-                </div>
-                <div>
-                  <p className="text-2xl font-bold text-slate-900">
-                    {quizPerformance?.averageScore || 0}
-                  </p>
-                  <p className="text-xs text-slate-600">Rata-rata Skor</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Stats Overview Section Removed */}
 
         {/* Recent Progress Section */}
         {recentProgress && recentProgress.length > 0 && (
-          <section className="mt-10 max-w-[450px] sm:max-w-lg md:max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto px-6">
+          <section className="mt-10 w-[92%] md:w-[95%] xl:w-full max-w-6xl mx-auto px-6">
             <div className="bg-white rounded-2xl border border-slate-200 p-6">
               <h3 className="text-lg font-bold text-slate-900 mb-4">
                 📈 Aktivitas Terakhir
@@ -320,7 +258,7 @@ function Dashboard() {
 
         {/* Recommended Materials Section */}
         {recommendedMaterials && recommendedMaterials.length > 0 && (
-          <section className="mt-10 max-w-[450px] sm:max-w-lg md:max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto px-6">
+          <section className="mt-10 w-[92%] md:w-[95%] xl:w-full max-w-6xl mx-auto px-6">
             <div className="bg-white rounded-2xl border border-slate-200 p-6">
               <h3 className="text-lg font-bold text-slate-900 mb-4">
                 💡 Rekomendasi Materi Untukmu
@@ -354,7 +292,7 @@ function Dashboard() {
 
         {/* Badges Section */}
         {badges && badges.progress && badges.progress.length > 0 && (
-          <section className="mt-10 max-w-[450px] sm:max-w-lg md:max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto px-6">
+          <section className="mt-10 w-[92%] md:w-[95%] xl:w-full max-w-6xl mx-auto px-6">
             <div className="bg-white rounded-2xl border border-slate-200 p-6">
               <h3 className="text-lg font-bold text-slate-900 mb-4">
                 🏆 Badge & Pencapaian
@@ -364,8 +302,8 @@ function Dashboard() {
                   <div
                     key={badge.id}
                     className={`border rounded-xl p-4 text-center transition-all ${badge.isEarned
-                        ? "border-yellow-300 bg-yellow-50"
-                        : "border-slate-200 bg-slate-50 opacity-60"
+                      ? "border-yellow-300 bg-yellow-50"
+                      : "border-slate-200 bg-slate-50 opacity-60"
                       }`}
                   >
                     <div className="text-3xl mb-2">{badge.icon}</div>
@@ -395,9 +333,11 @@ function Dashboard() {
           </section>
         )}
 
-        {/* Latihan Soal Gratis Section */}
-        <section className="mt-10 max-w-[450px] sm:max-w-lg md:max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto px-6 bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
-          <div className="relative bg-[#279DDC]/10 border border-[#279DDC]/30 rounded-xl flex items-center justify-between px-5 md:px-8 py-5 md:py-6">
+        <section className="mt-10 w-[92%] md:w-[95%] xl:w-full max-w-6xl mx-auto px-6 bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
+          <div
+            onClick={() => navigate("/latihan-soal")}
+            className="relative bg-[#279DDC]/10 border border-[#279DDC]/30 rounded-xl flex items-center justify-between px-5 md:px-8 py-5 md:py-6 cursor-pointer hover:shadow-md transition-all"
+          >
             <div className="absolute -top-3 left-5 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-t-md rounded-b-sm shadow-sm">
               LATIHAN SOAL GRATIS!
             </div>
@@ -410,7 +350,6 @@ function Dashboard() {
               </p>
             </div>
             <button
-              onClick={() => navigate("/latihan-soal")}
               className="hidden md:flex items-center justify-center w-10 h-10 bg-gradient-to-br from-[#279DDC] to-[#1b8ac1] text-white rounded-full shadow-sm hover:scale-105 transition-all"
             >
               <svg
@@ -432,7 +371,7 @@ function Dashboard() {
         </section>
 
         {/* Daftar Materi Section */}
-        <section className="mt-10 bg-white rounded-2xl border border-slate-200 p-6 md:p-8 max-w-[450px] sm:max-w-lg md:max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
+        <section className="mt-10 bg-white rounded-2xl border border-slate-200 p-6 md:p-8 w-[92%] md:w-[95%] xl:w-full max-w-6xl mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
             <h2 className="text-xl md:text-2xl font-bold text-slate-900">
               Daftar Materi
@@ -487,7 +426,7 @@ function Dashboard() {
           </div>
         </section>
 
-        <h1 className="mt-12 max-w-[450px] sm:max-w-lg md:max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto text-slate-800 text-base md:text-2xl font-semibold mb-4">
+        <h1 className="mt-12 w-[92%] md:w-[95%] xl:w-full max-w-6xl mx-auto text-slate-800 text-base md:text-2xl font-semibold mb-4">
           ⚡ Promo <span className="text-[#279DDC]">#HanyaUntukmu</span>
         </h1>
 

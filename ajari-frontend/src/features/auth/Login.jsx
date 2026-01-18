@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { FaArrowLeft, FaEye, FaEyeSlash } from "react-icons/fa";
+import { useAuth } from "../../context/AuthContext";
 
 // 🖼️ Import gambar ilustrasi onboarding
 import Slide1 from "../../assets/brands/latihan-soal.png";
@@ -11,6 +12,7 @@ import Slide3 from "../../assets/brands/progress-latihan.png";
 
 function Login() {
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
@@ -87,7 +89,7 @@ function Login() {
       );
 
       if (data.status === "success") {
-        localStorage.setItem("user", JSON.stringify(data.data));
+        login(data.data);
         toast.success("Login berhasil! Selamat datang 👋");
         navigate("/dashboard");
       } else {
@@ -129,9 +131,8 @@ function Login() {
           {slides.map((_, i) => (
             <div
               key={i}
-              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                i === currentSlide ? "bg-[#279DDC]" : "bg-slate-300"
-              }`}
+              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === currentSlide ? "bg-[#279DDC]" : "bg-slate-300"
+                }`}
             ></div>
           ))}
         </div>
@@ -174,11 +175,10 @@ function Login() {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="nama@email.com"
-                className={`w-full px-4 py-3 rounded-xl border transition-all duration-300 focus:outline-none focus:ring-0 ${
-                  errors.email
+                className={`w-full px-4 py-3 rounded-xl border transition-all duration-300 focus:outline-none focus:ring-0 ${errors.email
                     ? "border-red-300 focus:border-red-500"
                     : "border-slate-300 focus:border-[#279DDC]"
-                }`}
+                  }`}
               />
               {errors.email && (
                 <p className="text-red-500 text-sm mt-1">{errors.email}</p>
@@ -197,11 +197,10 @@ function Login() {
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="Masukkan password Anda"
-                  className={`w-full px-4 py-3 rounded-xl border transition-all duration-300 focus:outline-none focus:ring-0 ${
-                    errors.password
+                  className={`w-full px-4 py-3 rounded-xl border transition-all duration-300 focus:outline-none focus:ring-0 ${errors.password
                       ? "border-red-300 focus:border-red-500"
                       : "border-slate-300 focus:border-[#279DDC]"
-                  }`}
+                    }`}
                 />
                 <button
                   type="button"
@@ -220,11 +219,10 @@ function Login() {
             <button
               type="submit"
               disabled={loading}
-              className={`w-full py-3 rounded-xl font-semibold transition-all duration-300 ${
-                loading
+              className={`w-full py-3 rounded-xl font-semibold transition-all duration-300 ${loading
                   ? "bg-gray-400 cursor-not-allowed text-white"
                   : "bg-[#279DDC] hover:bg-[#1b8ac1] text-white"
-              }`}
+                }`}
             >
               {loading ? "Memproses..." : "Masuk Sekarang"}
             </button>

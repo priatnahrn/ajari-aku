@@ -45,6 +45,19 @@ enum AccessType {
   PREMIUM
 }
 
+enum ExerciseCategory {
+  TWK
+  TIU
+  TKP
+  SKD // Campuran
+}
+
+enum PackageType {
+  EXERCISE
+  TRYOUT
+  QUIZ
+}
+
 // =====================
 // 👤 USER MODELS
 // =====================
@@ -61,6 +74,7 @@ model User {
   profile   Profile?
   progress  UserProgress[]
   quizAttempts QuizAttempt[]
+  exerciseAttempts ExerciseAttempt[]
   badges    UserBadge[]
 }
 
@@ -180,7 +194,8 @@ model Quiz {
 
 model Question {
   id              String       @id @default(uuid())
-  quizId          String
+  quizId          String?
+  exercisePackageId String?
   questionText    String       @db.Text
   questionType    QuestionType @default(MULTIPLE_CHOICE)
   
@@ -195,7 +210,8 @@ model Question {
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt
   
-  quiz            Quiz         @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  quiz            Quiz?        @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  exercisePackage ExercisePackage? @relation(fields: [exercisePackageId], references: [id], onDelete: Cascade)
 }
 
 // =====================
@@ -289,4 +305,51 @@ model AdminLog {
   changes     Json?    // 👈 detail perubahan
   
   createdAt   DateTime @default(now())
+}
+
+// =====================
+// 🏋️ LATIHAN SOAL (Exam Prep)
+// =====================
+
+
+model ExercisePackage {
+  id              String           @id @default(uuid())
+  title           String
+  description     String?
+  category        ExerciseCategory
+  packageType     PackageType      @default(EXERCISE) // 👈 Added field
+  accessType      AccessType       @default(FREE)
+
+  
+  duration        Int              @default(30) // minutes
+  totalQuestions  Int              @default(30)
+  passingGrade    Int              @default(65)
+  
+  questions       Question[]
+  attempts        ExerciseAttempt[]
+
+  // Self-relation for Bundles (e.g. SKD -> TWK, TIU, TKP)
+  parentPackageId String?
+  parentPackage   ExercisePackage? @relation("PackageHierarchy", fields: [parentPackageId], references: [id])
+  subPackages     ExercisePackage[] @relation("PackageHierarchy")
+  
+  isActive        Boolean          @default(true)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+}
+
+model ExerciseAttempt {
+  id              String           @id @default(uuid())
+  userId          String
+  packageId       String
+  
+  score           Int
+  answers         Json             // User's answers
+  isPassed        Boolean
+  timeSpentSeconds Int             @default(0) // New field
+  
+  completedAt     DateTime         @default(now())
+  
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  package         ExercisePackage  @relation(fields: [packageId], references: [id], onDelete: Cascade)
 }

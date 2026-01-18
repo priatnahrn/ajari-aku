@@ -134,6 +134,7 @@ export const loginUser = async (req, res) => {
 
     // Verifikasi password
     const validPassword = await bcrypt.compare(password, user.password);
+
     if (!validPassword) {
       return res.status(400).json({
         status: "error",
@@ -159,11 +160,13 @@ export const loginUser = async (req, res) => {
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
-    // Update lastActiveAt
-    await prisma.profile.update({
-      where: { userId: user.id },
-      data: { lastActiveAt: new Date() },
-    });
+    // Update lastActiveAt (only if profile exists)
+    if (user.profile) {
+      await prisma.profile.update({
+        where: { userId: user.id },
+        data: { lastActiveAt: new Date() },
+      });
+    }
 
     return res.status(200).json({
       status: "success",
